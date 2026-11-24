@@ -19,22 +19,25 @@ By removing the hot, power-hungry central I/O hub and replacing it with an intel
 1. **Mature-Node Active Interposer (14–24 nm) with Shared L4 eDRAM:**
    * Built on a mature, cost-effective, and low-leakage **14–24 nm process node**, ensuring high yields and low manufacturing costs.
    * Houses a unified, distributed **L4 eDRAM cache** directly beneath the compute chiplets.
-   * **Modular Expansion:** Free space on the interposer accommodates **HBM** stacks (for GPUs/AI), **LPDDR5** memory (for laptops/consoles), or integrated **GPU chiplets** for zero-copy APUs.
 
-2. **Localized TSV Islands & Backside Power TSV (+5–10% Clock Boost):**
+2. **Direct-to-Core TSV Memory & Modular Chiplet Expansion:**
+   * **On-Package LPDDR5 / HBM via TSV:** High-density **LPDDR5** chips or **HBM** stacks can be mounted directly on the interposer right next to the compute cores via vertical **TSVs**, delivering extreme bandwidth and ultra-compact footprints (similar to Apple Silicon, but modular).
+   * **Scalable Integrated Graphics (e.g., 2 × 32 CU = 64 Compute Units):** Multiple GPU chiplets (such as two 32-CU dies combined into a 64-CU powerhouse) can be placed alongside CPU chiplets to create a zero-copy **Virtual Monolithic APU**.
+
+3. **Localized TSV Islands & Backside Power TSV (+5–10% Clock Boost):**
    * Through-Silicon Vias (**TSVs**) are grouped into dedicated islands, eliminating the need for complex full-wafer flipping and allowing Known-Good-Die (KGD) testing.
    * **Backside Power Delivery (Power TSV):** Power is routed from the bottom through thick 14–24 nm metal layers. This frees up **20–30% of top-layer copper routing** for wider, lower-resistance signal interconnects and thermal vias — unlocking **+5–10% higher clock frequencies** at the same voltage.
 
-3. **Logic Core Die (LCD) — The Parallel Orchestrator:**
+4. **Logic Core Die (LCD) — The Parallel Orchestrator:**
    * Placed **adjacent** to the compute chiplets (CCD / GPU) on the same plane under a **unified Vapor Chamber + Heatsink**, preventing thermal trapping and overheating.
    * Equipped with **64–128 parallel LC (Logic Cores)** running at **2.6 GHz** (**0.385 ns per clock cycle**). Unlike bulky CPU cores, LC cores are lightweight, energy-efficient controllers dedicated to memory and interconnect management.
    * Integrates **Memory PHYs** directly on-die, while noisy, high-voltage external interfaces (**PCIe** and external I/O) are isolated in a separate adjacent I/O block managed by the LCD.
 
-4. **Predictive Prefetching & 4 MB L2 Hardware Directory:**
+5. **Predictive Prefetching & 4 MB L2 Hardware Directory:**
    * The LCD features **4 MB of fast L2 cache** storing a hardware coherency directory ("Rulebook").
    * When Chiplet A needs data from Chiplet B a couple of frames ahead, LC cores proactively fetch and stage the data into L4 eDRAM while resolving read/write permissions to prevent data races.
 
-5. **Smart eDRAM Refresh:**
+6. **Smart eDRAM Refresh:**
    * Because LC cores know the exact frame and execution schedule, they dynamically trigger eDRAM cell refresh cycles **only during idle windows** and skip refresh entirely for invalidated/stale frame data — eliminating refresh latency penalties and reducing heat.
 
 ---
@@ -42,25 +45,24 @@ By removing the hot, power-hungry central I/O hub and replacing it with an intel
 ## 📐 3D Architecture Layout (SCIT)
 
 ```text
-+-------------------------------------------------------------------------+
++---------------------------------------------------------------------------------+
 
-|             UNIFIED VAPOR CHAMBER + HEATSINK (Cooling Layer)            |
-+-------------------------------------------------------------------------+
+|                 UNIFIED VAPOR CHAMBER + HEATSINK (Cooling Layer)                |
++---------------------------------------------------------------------------------+
 
-|  [ Chiplet A ]   [ Chiplet B ]   [   LCD (64–128 LC)   ]   [ PCIe I/O ] |
-|  (CCD / GPU)     (CCD / GPU)     | - 2.6 GHz (0.385ns) |   (External    |
-|    3–5 nm          3–5 nm        | - 4 MB L2 Directory |    Interfaces) |
-|  (+5-10% Clocks) (+5-10% Clocks) | - Memory PHYs       |                |
-+-------+-----------------+-------------------+-------------------+-------+
+| [ LPDDR5 / HBM ] | [ Chiplet A ] | [ Chiplet B ] | [ LCD (64–128 LC) ] | [PCIe] |
+| (Direct via TSV) | (CPU / 32 CU) | (CPU / 32 CU) | - 2.6 GHz (0.385ns) | (I/O)  |
+|                  | (+5-10% Clk)  | (+5-10% Clk)  | - 4 MB L2 Rulebook  |        |
++--------+---------+-------+-------+-------+-------+----------+----------+----+---+
 
-        | (TSV Island)    | (TSV Island)      | (Direct Link)     |
-========v=================v===================v===================v========
+         | (TSV)           | (TSV)         | (TSV)            | (Direct Link) |
+=========v=================v===============v==================v===============v====
 
-|             ACTIVE SCIT INTERPOSER (Mature 14–24 nm Node)               |
-|  [ TSV Islands ]   [ Unified L4 eDRAM Pool ]   [ HBM / LPDDR5 Slots ]   |
-+------------------------------------+------------------------------------+
-                                     ^
-                        [ BACKSIDE POWER TSV (Bottom) ]
+|                 ACTIVE SCIT INTERPOSER (Mature 14–24 nm Node)                   |
+|    [ TSV Islands ]        [ Unified L4 eDRAM Cache Pool ]      [ Power Grid ]   |
++----------------------------------------+----------------------------------------+
+                                         ^
+                            [ BACKSIDE POWER TSV (Bottom) ]
 ```
 
 ---
@@ -82,21 +84,22 @@ At **2.6 GHz**, one LC clock cycle takes just **0.385 ns** (385 picoseconds), al
 | **Prefetched Data Latency** | **~2 – 5 ns** (5–13 cycles @ 2.6 GHz) | **~40 – 60 ns** (bus traversal required) |
 | **Central Hub Design** | **No IOD** (LCD Orchestrator + L4 Interposer) | **Central IOD** (Major latency & heat bottleneck) |
 | **Thermal Profile** | **Cool & Balanced** (Unified Vapor Chamber) | **High Idle/Load Heat** (Hot IOD hotspot) |
-| **Signal Path & Area** | Vertical (micrometers), dense chiplet packing | Horizontal (millimeters), wide routing corridors |
+| **Memory Integration** | Direct TSV **LPDDR5 / HBM** + Shared L4 eDRAM | External trace routing via IOD |
 | **Power Delivery & Clocks** | Backside Power TSV (**+5–10% clock boost**) | Top-side routing congestion |
 
 ---
 
-## 🚀 Target Applications
+## 🏭 Manufacturing Flexibility & Industry Adoption (2028+ Vision)
 
-1. **Gaming CPUs (Solving the 16+ Core X3D Bottleneck):**
-   * Eliminates asymmetric cache latency between chiplets (CCD1 & CCD2). All 16 or 24 cores share equal-latency access to the unified L4 eDRAM, completely eliminating the need for "core parking" in games.
-2. **Next-Generation GPUs:**
-   * Enables seamless multi-chiplet **Virtual Monolithic GPUs** with frame-ahead prefetching, shared Ray Tracing BVH structures in L4 eDRAM, and native **HBM** support.
-3. **Next-Gen Gaming Consoles (Must-Have Unified Memory):**
-   * Combines **CPU + GPU chiplets + LPDDR5 + L4 eDRAM** on a low-cost 14–24 nm interposer, delivering stutter-free 60/120 FPS gaming at console-friendly manufacturing costs.
-4. **Data Center & Server CPUs (8–16 Chiplets, 256+ Cores):**
-   * Connects high-core-count server arrays into a single UMA-like **Virtual Monolithic Chip**, drastically cutting interconnect power consumption and inter-socket/inter-die latency.
+Because SCIT decouples the expensive leading-edge compute chiplets (3–5 nm) from the mature **14–24 nm active interposer**, it unlocks massive manufacturing advantages across the semiconductor industry:
+
+* **AMD (Chiplet Pioneer Advantage):** Having pioneered chiplet architectures since 2017, AMD can rapidly adopt SCIT to eliminate Infinity Fabric bottlenecks and X3D core-parking issues.
+* **Intel Foundry (TSMC Independence):** Intel can manufacture SCIT completely in-house without relying on TSMC capacity—utilizing its mature **14–22 nm fabs** for the active interposer alongside **Foveros** 3D packaging and **PowerVia** backside power delivery.
+
+### Predicted 2028–2029 Hardware Lineups Ready for SCIT:
+* **CPUs & APUs:** **AMD Ryzen 11000** Series, **Intel Core Ultra 600** Series
+* **Discrete & Integrated GPUs:** **NVIDIA RTX 7000** Series, **AMD RDNA 6**, **Intel Arc D (Druid)**
+* **Next-Gen Gaming Consoles & Data Center Servers (256+ Cores)**
 
 ---
 
