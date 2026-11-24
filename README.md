@@ -6,7 +6,7 @@
 
 ---
 
-## 💡 Philosophy: Throwing the IOD Into the Trash
+##  Philosophy: Throwing the IOD Into the Trash
 
 Modern multi-chiplet CPUs and GPUs hit a hard physical wall: the central **I/O Die (IOD)**. Everyone in the industry is trying to patch, cool, or speed up the IOD bottleneck. **SCIT takes a radical approach — it completely eliminates the IOD.**
 
@@ -14,7 +14,7 @@ By removing the hot, power-hungry central I/O hub and replacing it with an intel
 
 ---
 
-## 🏗️ Architecture & Key Components
+##  Architecture & Key Components
 
 1. **Mature-Node Active Interposer (14–24 nm) with Shared L4 eDRAM:**
    * Built on a mature, cost-effective, and low-leakage **14–24 nm process node**, ensuring high yields and low manufacturing costs.
@@ -42,7 +42,7 @@ By removing the hot, power-hungry central I/O hub and replacing it with an intel
 
 ---
 
-## 📐 3D Architecture Layout (SCIT)
+##  3D Architecture Layout (SCIT)
 
 ```text
 +---------------------------------------------------------------------------------+
@@ -67,7 +67,7 @@ By removing the hot, power-hungry central I/O hub and replacing it with an intel
 
 ---
 
-## ⚡ Latency & Clock Cycle Metrics
+##  Latency & Clock Cycle Metrics
 
 At **2.6 GHz**, one LC clock cycle takes just **0.385 ns** (385 picoseconds), allowing SCIT to match true monolithic silicon speeds:
 
@@ -76,7 +76,7 @@ At **2.6 GHz**, one LC clock cycle takes just **0.385 ns** (385 picoseconds), al
 
 ---
 
-## ⚔️ Comparison: SCIT vs. AMD Infinity Fabric
+##  Comparison: SCIT vs. AMD Infinity Fabric
 
 | Feature | SCIT (IOD-less Architecture) | AMD Infinity Fabric |
 | :--- | :--- | :--- |
@@ -89,7 +89,7 @@ At **2.6 GHz**, one LC clock cycle takes just **0.385 ns** (385 picoseconds), al
 
 ---
 
-## 🏭 Manufacturing Flexibility & Industry Adoption (2028+ Vision)
+##  Manufacturing Flexibility & Industry Adoption (2028+ Vision)
 
 Because SCIT decouples the expensive leading-edge compute chiplets (3–5 nm) from the mature **14–24 nm active interposer**, it unlocks massive manufacturing advantages across the semiconductor industry:
 
@@ -103,7 +103,7 @@ Because SCIT decouples the expensive leading-edge compute chiplets (3–5 nm) fr
 
 ---
 
-## 📜 License & Mandatory Attribution
+## License & Mandatory Attribution
 
 **SCIT (Smart Cache Interposer Technology)** is released as an **Open Hardware Architecture**. Anyone — including individuals, academic researchers, and commercial hardware companies — is free to use, study, modify, and implement this technology in any project or product under one strict condition:
 
