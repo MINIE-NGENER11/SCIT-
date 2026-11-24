@@ -1,112 +1,108 @@
-# SCIT-# SCIT — Smart Cache Interposer Technology
+# SCIT — Smart Cache Interposer Technology
 
-> 🎄 *A Christmas gift to gamers, engineers, and hardware enthusiasts — Official Public Release: December 24, 2026.*  
-> **Author / Автор:** MINIE-NGENER (`scit11cc@gmail.com`)  
-> **Concept:** Virtual Monolithic Chip (Віртуальний монолітний чіп)
+> 🎄 *A Christmas gift to gamers, engineers, and hardware enthusiasts — Official Public Release: December 24, 2026 at 19:50 (EET).*  
+> **Author:** MINIE-NGENER11 (`scit11cc@gmail.com`)  
+> **Core Concept:** Virtual Monolithic Chip (IOD-less Chiplet Architecture)
 
 ---
 
-## 🇺🇦 Опис технології (Українською)
+## 💡 Philosophy: Throwing the IOD Into the Trash
 
-**SCIT (Smart Cache Interposer Technology)** — це інноваційна 3D-чіплетна архітектура для відеокарт, ігрових процесорів, консолей та серверів нового покоління. Замість класичного гарячого та повільного моста **IOD (Input/Output Die)** технологія використовує активну кремнієву підкладку зі спільним кешем **L4 eDRAM** та інтелектуальним керуючим кристалом **LCD (Logic Core Die)**.
+Modern multi-chiplet CPUs and GPUs hit a hard physical wall: the central **I/O Die (IOD)**. Everyone in the industry is trying to patch, cool, or speed up the IOD bottleneck. **SCIT takes a radical approach — it completely eliminates the IOD.**
 
-Головна мета SCIT — перетворити набір окремих фізичних чіплетів на єдиний **Віртуальний монолітний чіп**, зберігши дешевизну виробництва чіплетів та отримавши швидкість цілісного кристала.
+By removing the hot, power-hungry central I/O hub and replacing it with an intelligent active interposer and a parallel coordinator die, **SCIT** merges separate physical chiplets into a single, seamless **Virtual Monolithic Chip** — combining the low manufacturing cost of chiplets with the ultra-low latency of a monolithic die.
 
-### 🏗️ Архітектура та ключові компоненти
+---
 
-1. **Активна підкладка (14–24 нм) зі спільним кешем L4 eDRAM:**
-   * Виготовляється на дешевому, надійному та холодному техпроцесі **14–24 нм** (мінімальний відсоток браку та низька собівартість).
-   * Містить розподілений спільний кеш **L4 на базі комірок eDRAM** прямо під обчислювальними чіплетами.
-2. **Локалізовані острівці TSV та Power TSV (без перевертання):**
-   * Наскрізні з'єднання (**TSV**) розташовані лише у спеціальних зонах (острівцях), що економить площу кристалів і не потребує складного перевертання пластин.
-   * **Power TSV** подають живлення знизу через товсті металеві шари 14–24 нм підкладки безпосередньо до верхніх чіплетів без просадок напруги.
-3. **Керуючий кристал LCD (Logic Core Die) — «Мозок» системи:**
-   * Розташовується **поруч** із обчислювальними чіплетами (CCD / GPU) на одному рівні під спільною системою охолодження (випарювальна камера + радіатор), що повністю виключає перегрів.
-   * На відміну від пасивного IOD, LCD активно з'єднує та координує чіплети за допомогою **64–128 паралельних LC-ядер** (легких спеціалізованих ядер керування).
-   * Містить вбудовані **PHY-контролери пам'яті**, а зовнішні високовольтні шини (**PCIe** та I/O) винесені в окремий сусідній блок під керуванням LCD.
-4. **Апаратний Prefetching та «Довідник правил» (4 МБ L2):**
-   * Усередині LCD є **4 МБ швидкого L2-кешу**, де зберігається апаратний каталог станів даних (Directory).
-   * Якщо чіплету A знадобляться дані з чіплета B через пару кадрів, LC-ядра заздалегідь переносять їх у L4 eDRAM і перевіряють права доступу (читання/запис), повністю виключаючи конфлікти даних.
-5. **Розумна перезарядка пам'яті (Smart eDRAM Refresh):**
-   * LC-ядра знають графік роботи чіплетів і керують перезарядкою комірок L4 eDRAM динамічно: оновлення заряду відбувається **лише у вікна простою** і пропускається для застарілих даних (наприклад, уже відрендерених кадрів). Це прибирає мікрозатримки та знижує нагрів.
+## 🏗️ Architecture & Key Components
 
-### 📐 3D-схема компонування (SCIT Layout)
+1. **Mature-Node Active Interposer (14–24 nm) with Shared L4 eDRAM:**
+   * Built on a mature, cost-effective, and low-leakage **14–24 nm process node**, ensuring high yields and low manufacturing costs.
+   * Houses a unified, distributed **L4 eDRAM cache** directly beneath the compute chiplets.
+   * **Modular Expansion:** Free space on the interposer accommodates **HBM** stacks (for GPUs/AI), **LPDDR5** memory (for laptops/consoles), or integrated **GPU chiplets** for zero-copy APUs.
+
+2. **Localized TSV Islands & Backside Power TSV (+5–10% Clock Boost):**
+   * Through-Silicon Vias (**TSVs**) are grouped into dedicated islands, eliminating the need for complex full-wafer flipping and allowing Known-Good-Die (KGD) testing.
+   * **Backside Power Delivery (Power TSV):** Power is routed from the bottom through thick 14–24 nm metal layers. This frees up **20–30% of top-layer copper routing** for wider, lower-resistance signal interconnects and thermal vias — unlocking **+5–10% higher clock frequencies** at the same voltage.
+
+3. **Logic Core Die (LCD) — The Parallel Orchestrator:**
+   * Placed **adjacent** to the compute chiplets (CCD / GPU) on the same plane under a **unified Vapor Chamber + Heatsink**, preventing thermal trapping and overheating.
+   * Equipped with **64–128 parallel LC (Logic Cores)** running at **2.6 GHz** (**0.385 ns per clock cycle**). Unlike bulky CPU cores, LC cores are lightweight, energy-efficient controllers dedicated to memory and interconnect management.
+   * Integrates **Memory PHYs** directly on-die, while noisy, high-voltage external interfaces (**PCIe** and external I/O) are isolated in a separate adjacent I/O block managed by the LCD.
+
+4. **Predictive Prefetching & 4 MB L2 Hardware Directory:**
+   * The LCD features **4 MB of fast L2 cache** storing a hardware coherency directory ("Rulebook").
+   * When Chiplet A needs data from Chiplet B a couple of frames ahead, LC cores proactively fetch and stage the data into L4 eDRAM while resolving read/write permissions to prevent data races.
+
+5. **Smart eDRAM Refresh:**
+   * Because LC cores know the exact frame and execution schedule, they dynamically trigger eDRAM cell refresh cycles **only during idle windows** and skip refresh entirely for invalidated/stale frame data — eliminating refresh latency penalties and reducing heat.
+
+---
+
+## 📐 3D Architecture Layout (SCIT)
 
 ```text
-+-----------------------------------------------------------------------+
++-------------------------------------------------------------------------+
 
-|               ЄДИНА ВИПАРЮВАЛЬНА КАМЕРА + РАДІАТОР (Охолодження)      |
-+-----------------------------------------------------------------------+
+|             UNIFIED VAPOR CHAMBER + HEATSINK (Cooling Layer)            |
++-------------------------------------------------------------------------+
 
-|  [ Чіплет A ]   [ Чіплет B ]   [   LCD (64-128 LC)  ]   [ Блок PCIe ] |
-|  (CCD / GPU)    (CCD / GPU)    | - 4 MB L2 Довідник |   (Зовнішній    |
-|    3-5 нм         3-5 нм       | - Memory PHY       |    ввід/вивід)  |
-+-------+---------------+-----------------+--------------------+--------+
+|  [ Chiplet A ]   [ Chiplet B ]   [   LCD (64–128 LC)   ]   [ PCIe I/O ] |
+|  (CCD / GPU)     (CCD / GPU)     | - 2.6 GHz (0.385ns) |   (External    |
+|    3–5 nm          3–5 nm        | - 4 MB L2 Directory |    Interfaces) |
+|  (+5-10% Clocks) (+5-10% Clocks) | - Memory PHYs       |                |
++-------+-----------------+-------------------+-------------------+-------+
 
-        | (TSV)         | (TSV)           | (Прямий зв'язок)   |
-========v===============v=================v====================v=========
+        | (TSV Island)    | (TSV Island)      | (Direct Link)     |
+========v=================v===================v===================v========
 
-|            АКТИВНА ПІДКЛАДКА SCIT (Техпроцес 14–24 нм)                |
-|  [ Острівці TSV ]   [ Спільний кеш L4 eDRAM ]   [ HBM / LPDDR5 місця ]|
-+-----------------------------------+-----------------------------------+
-                                    ^
-                           [ POWER TSV (Живлення) ]
+|             ACTIVE SCIT INTERPOSER (Mature 14–24 nm Node)               |
+|  [ TSV Islands ]   [ Unified L4 eDRAM Pool ]   [ HBM / LPDDR5 Slots ]   |
++------------------------------------+------------------------------------+
+                                     ^
+                        [ BACKSIDE POWER TSV (Bottom) ]
 ```
 
-### ⚡ Показники затримок (Latency)
+---
 
-* **Прямий (холодний) міжчіплетний запит:** `~15 – 30 нс`
-* **Запит із попереднім завантаженням (Prefetch за пару кадрів):** `~2 – 5 нс`
+## ⚡ Latency & Clock Cycle Metrics
+
+At **2.6 GHz**, one LC clock cycle takes just **0.385 ns** (385 picoseconds), allowing SCIT to match true monolithic silicon speeds:
+
+* **Prefetched Request (Predictive Frame Staging):** `~2 – 5 ns` (**5 – 13 LC cycles** @ 2.6 GHz / **10 – 25 CPU cycles** @ 5.0 GHz)
+* **Cold Cross-Chiplet Request (Direct L4 Access):** `~15 – 30 ns` (**39 – 78 LC cycles** @ 2.6 GHz / **75 – 150 CPU cycles** @ 5.0 GHz)
 
 ---
 
-## ⚔️ Порівняння: SCIT проти AMD Infinity Fabric
+## ⚔️ Comparison: SCIT vs. AMD Infinity Fabric
 
-Класична шина **Infinity Fabric** у сучасних багаточіплетних процесорах та відеокартах впирається у два «пляшкові горлечка»: високу затримку горизонтальних ліній та сильний нагрів центрального кристала **IOD**.
-
-| Параметр | SCIT (Smart Cache Interposer) | AMD Infinity Fabric |
+| Feature | SCIT (IOD-less Architecture) | AMD Infinity Fabric |
 | :--- | :--- | :--- |
-| **Затримка (холодний запит)** | **~15 – 30 нс** | **~50 – 80 нс** (до 100+ нс у серверах) |
-| **Затримка з Prefetch (наперед)** | **~2 – 5 нс** (локальний доступ у L4) | **~40 – 60 нс** (потрібна передача по шині) |
-| **Роль центрального чіпа** | **LCD (Активний координатор + 128 LC)** | **IOD (Пасивний хаб вводу/виводу)** |
-| **Нагрів інтерфейсного блоку** | **Низький** (розподіл тепла + Smart Refresh) | **Високий** (IOD сильно гріється в простої й навантаженні) |
-| **Шлях сигналу та площа** | Вертикальний (мікрометри), щільне розміщення | Горизонтальний (міліметри), широкі коридори шин |
+| **Cold Cross-Chiplet Latency** | **~15 – 30 ns** | **~50 – 80 ns** (up to 100+ ns in servers) |
+| **Prefetched Data Latency** | **~2 – 5 ns** (5–13 cycles @ 2.6 GHz) | **~40 – 60 ns** (bus traversal required) |
+| **Central Hub Design** | **No IOD** (LCD Orchestrator + L4 Interposer) | **Central IOD** (Major latency & heat bottleneck) |
+| **Thermal Profile** | **Cool & Balanced** (Unified Vapor Chamber) | **High Idle/Load Heat** (Hot IOD hotspot) |
+| **Signal Path & Area** | Vertical (micrometers), dense chiplet packing | Horizontal (millimeters), wide routing corridors |
+| **Power Delivery & Clocks** | Backside Power TSV (**+5–10% clock boost**) | Top-side routing congestion |
 
 ---
 
-## 🚀 Де застосовується SCIT (Сфери використання)
+## 🚀 Target Applications
 
-1. **Ігрові процесори (вирішення проблеми 16+ ядер X3D):**
-   * Усуває проблему нерівномірного доступу до 3D-кешу між різними чіплетами (CCD1 та CCD2). Усі 16 або 24 ядра мають однаковий доступ до спільного L4 eDRAM за 15–30 нс — більше не потрібно «паркувати» половину ядер в іграх.
-2. **Відеокарти нового покоління:**
-   * Передбачення даних на кілька кадрів уперед (2–5 нс) та підтримка стеків пам'яті **HBM** прямо на підкладці.
-3. **Ігрові консолі (Must-Have для Next-Gen):**
-   * Ідеальна уніфікована пам'ять для зв'язки **CPU-чіплет + GPU-чіплет + LPDDR5** на одній дешевій підкладці 14–24 нм. Високий FPS без фризів та низька собівартість виробництва.
-4. **Серверні процесори (8–16 чіплетів, 256+ ядер):**
-   * Об'єднує 8–16 серверних чіплетів у єдиний **Віртуальний монолітний чіп**, прибираючи затримки між віддаленими ядрами та заощаджуючи десятки ватів енергії в дата-центрах.
-
----
-
-## 🇬🇧 Technology Overview (English)
-
-**SCIT (Smart Cache Interposer Technology)** is an advanced 3D chiplet architecture for GPUs, gaming CPUs, next-gen consoles, and high-core-count server processors. It replaces the traditional, power-hungry passive **I/O Die (IOD)** with a cost-effective active silicon interposer featuring shared **L4 eDRAM** and a dedicated **Logic Core Die (LCD)**.
-
-By combining ultra-low latency with predictive data management, SCIT merges multiple physical chiplets into a single **Virtual Monolithic Chip**.
-
-### Key Architectural Highlights:
-* **Mature-Node Active Interposer (14–24 nm):** Houses a unified **L4 eDRAM** cache built on a reliable, low-cost 14–24 nm node, freeing up top-layer silicon area for compute chiplets, **HBM** stacks, or **LPDDR5** memory.
-* **Localized TSV Islands & Backside Power TSV:** Through-Silicon Vias are grouped into compact islands without full-wafer flipping, while thick Power TSVs deliver clean power directly from the bottom.
-* **Logic Core Die (LCD) with 64–128 Parallel LC Cores:** Placed adjacent to compute chiplets (CCD/GPU) under a unified vapor chamber cooling solution. Unlike a passive IOD, the LCD actively orchestrates inter-chiplet traffic, integrates Memory PHYs, and manages a separate **PCIe I/O block**.
-* **Predictive Prefetching & 4 MB L2 Hardware Directory:** Tracks cache line states across chiplets to prevent data races and prefetches frame data ahead of time, reducing effective latency to **~2–5 ns** (and **~15–30 ns** for cold requests).
-* **Smart eDRAM Refresh:** LC cores dynamically schedule eDRAM refresh cycles only during idle windows and skip invalidated data, eliminating refresh penalties and reducing heat.
+1. **Gaming CPUs (Solving the 16+ Core X3D Bottleneck):**
+   * Eliminates asymmetric cache latency between chiplets (CCD1 & CCD2). All 16 or 24 cores share equal-latency access to the unified L4 eDRAM, completely eliminating the need for "core parking" in games.
+2. **Next-Generation GPUs:**
+   * Enables seamless multi-chiplet **Virtual Monolithic GPUs** with frame-ahead prefetching, shared Ray Tracing BVH structures in L4 eDRAM, and native **HBM** support.
+3. **Next-Gen Gaming Consoles (Must-Have Unified Memory):**
+   * Combines **CPU + GPU chiplets + LPDDR5 + L4 eDRAM** on a low-cost 14–24 nm interposer, delivering stutter-free 60/120 FPS gaming at console-friendly manufacturing costs.
+4. **Data Center & Server CPUs (8–16 Chiplets, 256+ Cores):**
+   * Connects high-core-count server arrays into a single UMA-like **Virtual Monolithic Chip**, drastically cutting interconnect power consumption and inter-socket/inter-die latency.
 
 ---
 
-## 📜 Умови використання / License & Attribution
+## 📜 License & Mandatory Attribution
 
-Ця технологія є відкритою (Open Hardware Architecture) для вільного використання, вивчення та впровадження будь-ким — приватними особами, дослідниками та компаніями (включно з комерційним використанням) за однієї обов'язкової умови:
+**SCIT (Smart Cache Interposer Technology)** is released as an **Open Hardware Architecture**. Anyone — including individuals, academic researchers, and commercial hardware companies — is free to use, study, modify, and implement this technology in any project or product under one strict condition:
 
-> **Обов'язкова умова (Mandatory Attribution):**  
-> При використанні архітектури **SCIT**, її концепцій або модифікацій у будь-якому продукті, чіпі, дослідженні чи документації необхідно явно вказати, що використовується технологія **SCIT (Smart Cache Interposer Technology)** та вказати авторство **MINIINGENER11**.
-
-*This architecture is free for anyone to use, modify, and implement in personal, academic, or commercial projects, provided that explicit credit is given stating the use of **SCIT (Smart Cache Interposer Technology)** created by **MINIINGENER11**.*
+> **Mandatory Attribution:**  
+> Any product, chip design, research paper, or derivative project utilizing **SCIT** or its architectural concepts must explicitly credit **SCIT (Smart Cache Interposer Technology)** created by **MINIE-NGENER11**.
