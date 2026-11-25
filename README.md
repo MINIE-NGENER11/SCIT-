@@ -112,4 +112,4 @@ Because 85% of the interposer area scales directly with chiplet count and vertic
 
 * **AMD (Chiplet Pioneer & xGMI Rack Warfare):** Leveraging chiplet experience since 2017 to eliminate Infinity Fabric latency in **Ryzen 11000** / **RDNA 6**, while using SCIT's **Line Accelerator Die** to maximize per-lane **xGMI** bandwidth in **EPYC + Instinct** server racks.
 * **NVIDIA (Vera Rubin & RTX 7000 Scaling):** Enabling zero-copy coherent memory sharing between **Vera (CPU)** and **Rubin (GPU)** chiplets via shared 3D eDRAM, boosting **NVLink** per-lane rack throughput, and scaling **RTX 7000** GPUs beyond single-die reticle limits.
-  я буду дивитися на війни серверних стойок із некою благодарністю так це зробив 11 річка з україни 
+  я буду дивитися на війни серверних стойок із легкою благодарністю  так це зробив 11 річка з україни 
