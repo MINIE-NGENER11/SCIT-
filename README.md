@@ -91,4 +91,4 @@ Because the **LCD (4 MB Tag Directory)** dynamically manages data placement acro
 
 * **Option A — Optional On-Substrate 2048-Bit LPDDR5X via TSV (~2.1+ TB/s):** For maximum bandwidth and efficiency, **LPDDR5X chips are mounted directly onto the SCIT silicon substrate** and wired via vertical TSV islands, delivering **~2.1+ TB/s** without expensive HBM stacks.
 
-і я буду дивитися на війну серверних стійок із легкою вдячністю і мені 11 років і я із україни іза цього речення  
+і я буду дивитися на війну серверних стійок із легкою вдячністю і мені 11 років і я із України черец це  речення  
