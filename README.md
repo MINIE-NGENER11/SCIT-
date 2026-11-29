@@ -8,7 +8,7 @@
 • Universal Multi-Layer L4 Cache (1T-SRAM / eDRAM): 4 or 16 vertical layers (fabricated on a mature, cost-effective 10 nm node) stacked directly beneath the compute chiplets. Because refresh cycles are dynamically managed by the LCD, the architecture supports both 1T-SRAM and high-density eDRAM with zero stall overhead.
 • M3D Memory (Cost-Effective HBM Alternative): Multi-layer M3D LPDDR5T or M3D GDDR stacks connect vertically through the MCD TSV islands, delivering HBM3E/HBM4-class bandwidth (78.64+ TB/s) at a fraction of the manufacturing cost and eliminating external VRAM chips on the PCB.
 • Modular Shoreline I/O: Edge-mounted interface chiplets support PCIe 5.0/6.0 for consumer systems or high-speed coherent interconnects (UALink, NVLink, xGMI) for multi-GPU links and server racks.
-
+ 
 2. SCIT Suite Configurations (v2.4)
 
 
@@ -30,7 +30,7 @@ Hardware Command	Function & Operation
 HI_IAM_LCD_Nx	Hot-plug initialization handshake. Upon passing self-test, a newly inserted chip broadcasts its presence to the cluster and receives the active memory address map.
 HEARTBEAT_FREE	Periodic hardware pulse reporting node liveness alongside real-time free memory capacity in 1T-SRAM and M3D LPDDR5T for dynamic load balancing.
 TEMP_XX_MEMORY_TEMP_YY	Hardware telemetry broadcast every 1,000 clock cycles (e.g., TEMP_57_MEMORY_TEMP_75). Enables dynamic LCD refresh scaling and predictive thermal management.
-PUSH_BACKUP / DROP_BACKUP	Dynamic free-pool replication: a node mirrors critical state blocks into a neighbor's free memory and issues DROP_BACKUP upon task completion to instantly free the buffer with zero overhead.
+Dynamic free-pool replication: a node mirrors critical state blocks into a neighbor's free memory and issues DROP_BACKUP upon task completion to instantly free the buffer with zero overhead.
 I_MABYE_MERTVNM_BYDU_TEMP_88_MEMORY_TEMP_95	Pre-failure thermal evacuation alert triggered at 88 °C (die) / 95 °C (memory). The node immediately dumps active state data to the coolest neighbors and enters a safe thermal park state to prevent hardware burnout.
 LCD_Nx_DEAD	Preemptive high-priority bus broadcast (LCD_N1 → LCD_N8) upon sudden heartbeat loss. Instantly fences off the failed node's ports and promotes its backup replicas on neighboring nodes within nanoseconds.
 
@@ -45,6 +45,6 @@ LCD_Nx_DEAD	Preemptive high-priority bus broadcast (LCD_N1 → LCD_N8) upon sudd
 
 This specification is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0).
 • You are free to share, use, adapt, and build upon the SCIT standard for any purpose, including commercial applications.
-• Attribution Requirement: You must give appropriate credit to the original author, provide a link to this repository, and indicate if any modifications were made.
+• Attribution Requirement: You must give appropriate credit to the original author, provide a link to this repository, and indicate if any modifications were made. 
+ <img width="651" height="217" alt="image" src="https://github.com/user-attachments/assets/004d37d8-42b3-48c7-95c3-d13febbfff37" 
 
-хахахаааааааааааааааааааааааа
