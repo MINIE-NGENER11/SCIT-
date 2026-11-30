@@ -39,6 +39,10 @@ SCIT is an open-source, next-generation 3D packaging, memory hierarchy, and chip
 2. Detailed Package Topology & Floorplan (v2.4)
 
 
+2.1. Vertical Cross-Section
+
+Показати код
+Завантажити діаграму у форматі SVG
 
 2.2. Unified MCD Internal Floorplan (50/50 Split)
 
@@ -56,7 +60,7 @@ text
         | (To LCD & Cores)        |                        v (To TSV Islands)
                         [Boundary Clock Gen]
                     (1:1 Native Memory Lock / CKD)
-
+Будьте обачні, використовуючи код.
 
 3. SCIT Suite Product Configurations (v2.4)
 
