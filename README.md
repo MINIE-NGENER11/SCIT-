@@ -133,4 +133,4 @@ Repository Structure
 Author & License
 
 Designed and maintained by MINIE-GENER11 (Ukraine).
-Copyright © 2026 MINIE-GENER11. Licensed under CC BY 4.0 — Attribution required.
+Copyright © 2026 MINIE-NGENER11. Licensed under CC BY 4.0 — Attribution required.
