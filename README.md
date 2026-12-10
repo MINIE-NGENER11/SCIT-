@@ -2,7 +2,7 @@
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Version](https://img.shields.io/badge/version-v2.5-blue.svg)](https://github.com/MINIE-NGENER11/SCIT-/releases/tag/v2.5)
-[![Release](https://img.shields.io/github/v/release/MINIE-NGENER11/SCIT-)](https://github.com/MINIE-NGENER11/SCIT-/releases) 
+
 
 **SCIT** is an open-source, next-generation 3D packaging, memory hierarchy, and chiplet interconnect architecture suite (**EMIB + X3D + M3D + LPDDR/GDDR**). 
 
