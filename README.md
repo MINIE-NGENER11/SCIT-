@@ -44,7 +44,7 @@ Designed as modular **"Silicon LEGO"** for processors, discrete GPUs, consoles, 
 
 ---
 
-## 2. Detailed Package Topology & Floorplan (v2.5)
+## 2. Detailed Package Topology & Floorplan (v2.6)
 
 ### 2.1. Full SCIT Substrate Floorplan (75% Active Core / 25% Perimeter)
 
@@ -94,7 +94,7 @@ Designed as modular **"Silicon LEGO"** for processors, discrete GPUs, consoles, 
 
 ---
 
-## 3. SCIT Suite Product Configurations (v2.5)
+## 3. SCIT Suite Product Configurations (v2.6)
 
 *Bandwidth calculations below reflect `6xDRPAM3` vertical signaling (9 bits/clock) at **1.6 GHz Base (14.4 Gbps/pin)** and **2.4 GHz Turbo (21.6 Gbps/pin)**.*
 
