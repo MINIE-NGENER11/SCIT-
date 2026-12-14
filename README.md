@@ -132,5 +132,5 @@ Repository Structure
 • Mems/ — Hardware & silicon memes (Ukrainian community edition).
 Author & License
 
-Designed and maintained by MINIE-GENER11 (Ukraine).
+Designed and maintained by MINIE-NGENER11 (Ukraine).
 Copyright © 2026 MINIE-NGENER11. Licensed under CC BY 4.0 — Attribution required.
