@@ -1,10 +1,10 @@
-# SCIT Architecture Specification (v2.5)
+# SCIT Architecture Specification (v2.6)
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Version](https://img.shields.io/badge/version-v2.5-blue.svg)](https://github.com/MINIE-NGENER11/SCIT-/releases/tag/v2.5)
 
 
-**SCIT** is an open-source, next-generation 3D packaging, memory hierarchy, and chiplet interconnect architecture suite (**EMIB + X3D + M3D + LPDDR/GDDR**). 
+**SCIT** is an open-source, next-generation 3D packaging, memory hierarchy, and chiplet interconnect architecture suite (**EMIB + X3D + M3D + LPDDR/GDDR + IGZO **). 
 
 Designed as modular **"Silicon LEGO"** for processors, discrete GPUs, consoles, and hyperscale server racks, SCIT delivers the **Monolithic Die Effect** inside a fully modular chiplet package. By utilizing only **75% of the substrate footprint** for core compute and memory stacks—leaving **25% of the perimeter** for structural stiffeners, decoupling capacitors, and modular shoreline I/O—SCIT shatters the *Memory Wall* and eliminates exorbitant HBM costs across every market tier.
 
@@ -29,8 +29,8 @@ Designed as modular **"Silicon LEGO"** for processors, discrete GPUs, consoles, 
 * **Top-Tier Placement for Direct Cooling:** Positioned on the upper tier directly alongside the compute chiplets under the primary heatsink/coldplate, the LCD maintains ultra-low routing latency (**15–30 ns**) while keeping heat away from lower memory stacks.
 * **Optional Universal L4 Cache (4 or 16 Layers at 10 nm):** Stacked directly beneath the compute chiplets on a mature, low-leakage 10 nm node (4 layers for consumer/console builds, up to 16 layers for workstation/server builds). Because the LCD handles *Hidden Bank Refresh* and *Temperature-Adaptive Refresh* (scaling refresh intervals based on real-time thermal telemetry), the package natively supports both **1T-SRAM** and ultra-dense **eDRAM** with zero stall overhead.
 
-### 1.4. M3D Memory & `6xDRPAM3` Signaling (Cost-Effective HBM Alternative)
-* **Vertical M3D LPDDR5T / M3D GDDR Stacks:** Mass-produced memory dies are stacked optionally from **8 to 16 layers high** (128-bit to 256-bit per layer = **1024-bit to 4096-bit per stack**) and bonded directly to the MCD TSV islands, eliminating expensive PCB VRAM traces.
+### 1.4. M3D IGZO  Memory & `6xDRPAM3` Signaling (Cost-Effective HBM Alternative)
+* **Vertical M3D  IGZO LPDDR5T / M3D GDDR Stacks:** Mass-produced memory dies are stacked optionally from **8 to 16 layers high** (128-bit to 256-bit per layer = **1024-bit to 4096-bit per stack**) and bonded directly to the MCD TSV islands, eliminating expensive PCB VRAM traces.
 * **`6xDRPAM3` Vertical Signaling (9 bits/clock):** Leveraging the ultra-short vertical path (tens of micrometers) and Faraday-shielded isolation of M3D TSV islands, the MCD PHY transmits **6 time-interleaved PAM3 symbols per base clock cycle** (`6 × 1.5 bits = 9 bits/clock`).
 * **Dual-Frequency Operating Profiles (Cool & Fast):**
   * **Base / Eco Mode (`1.6 GHz`):** Delivers **14.4 Gbps per pin** with minimal switching power (`di/dt`) and ultra-low thermal output.
@@ -59,9 +59,9 @@ Designed as modular **"Silicon LEGO"** for processors, discrete GPUs, consoles, 
 |  |   +-------------------------+   +-------------------+   +---------------+   |  |
 |  |   |     LEFT MCD (50/50)    |   |  TOP-TIER LOGIC   |   |  RIGHT MCD    |   |  |
 |  |   |  +-------------------+  |   |                   |   |   (50/50)     |   |  |
-|  |   |  | Up to 16× M3D     |  |   | [Compute / GCDs]  |   | +-----------+ |   |  |
-|  |   |  | Memory Stacks     |  |   |   (Stacked over   |   | | Up to 16× | |   |  |
-|  |   |  | (6xDRPAM3)        |  |   |  4/16L L4 Cache)  |   | | M3D Stacks| |   |  |
+|  |   |  | Up to 16× M3D igzo   |   |   | [Compute / GCDs]  | |  +-----------+  |  |  
+|  |   |  | Memory Stacks        |   |   |   (Stacked over   | | | Up to 16× |   |  |  
+|  |   |  | (6xDRPAM3)           |   |   |  4/16L L4 Cache)  | | | M3D Stacks|   |  |
 |  |   |  |                   |  |   |                   |   | | (Optional)| |   |  |
 |  |   |  | [Faraday TSV      |  |   | [Autonomous LCD]  |   | |           | |   |  |
 |  |   |  |  Islands +        |  |   |  (Supervisor &    |   | | [Faraday  | |   |  |
