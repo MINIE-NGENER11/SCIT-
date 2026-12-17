@@ -1,4 +1,8 @@
-# SCIT Architecture Specification (v2.6)
+### SCIT v2.7 — Brocken Boost & M3D IGZO LPDDR
+* **Brocken Boost:** Dynamic per-zone frequency and voltage scaling managed by the **LCD** (**64–128 LC**) via **PowerTSV**, pushing capable cores (such as a 6-core setup under a **360 mm** AIO) up to **5.7 GHz** when thermal and power headroom allow.
+* **M3D IGZO LPDDR:** Monolithic 3D stacked **LPDDR** memory on low-leakage **IGZO** transistors paired with **L4** cache, delivering high bus width, strong frequencies, low latency, and lower heat across CPUs, GPUs, and hybrid designs.
+* **Frametime & 1% / 0.1% Lows:** Sustaining boost under liquid cooling and feeding cores with low-latency memory helps smooth out **1% low** and **0.1% low** frame dips in heavy scenes.
+* **Hard Safety Limits:** Automatically throttles/backs off boost if die temperature reaches **80 °C**, hotspot delta exceeds **20 °C**, or **M3D IGZO LPDDR** hits **85 °C**. 
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Version](https://img.shields.io/badge/version-v2.5-blue.svg)](https://github.com/MINIE-NGENER11/SCIT-/releases/tag/v2.5)
@@ -94,7 +98,7 @@ Designed as modular **"Silicon LEGO"** for processors, discrete GPUs, consoles, 
 
 ---
 
-## 3. SCIT Suite Product Configurations (v2.6)
+## 3. SCIT Suite Product Configurations (v2.7)
 
 *Bandwidth calculations below reflect `6xDRPAM3` vertical signaling (9 bits/clock) at **1.6 GHz Base (14.4 Gbps/pin)** and **2.4 GHz Turbo (21.6 Gbps/pin)**.*
 
@@ -125,9 +129,8 @@ PUSH_BACKUP	Background	Dynamic Free-Pool Replication: Mirrors critical compute s
 DROP_BACKUP	Normal	Zero-Overhead Garbage Collection: Issued immediately upon task commit (COMMIT_ACK), instructing backup nodes to invalidate mirrored state blocks and reclaim free pool capacity.
 COMMIT_ACK	High	Execution Verification Signal: Confirms successful completion and write-back of a distributed compute block across the coherent SCIT-Link mesh.
    
-Repository Structure
 
-• README.md — Full SCIT Architecture Specification (v2.5).
+• README.md — Full SCIT Architecture Specification (v2.7).
 • LICENSE — Creative Commons Attribution 4.0 International (CC BY 4.0).
 • Mems/ — Hardware & silicon memes (Ukrainian community edition).
 Author & License
