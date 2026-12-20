@@ -7,7 +7,9 @@
 - *AI eXtreme Server (SCIT-C Reference):* Dual *R102* compute chiplets ( *800 mm²* and *202 SM* each = *404 SM* ) over *128 GB M3D 1T-SRAM L4* via *InFO-oS* , paired with *16× M3D LPDDR5X* stacks on the substrate ( *2 TB* , *16,384-bit* bus, *PAM3 + QDR* ).
 - *Frametime & 1% / 0.1% Lows:* Sustaining boost under liquid cooling and feeding cores with low-latency memory helps smooth out *1% low* and *0.1% low* frame dips in heavy scenes.
 - *Hard Safety Limits:* Automatically throttles/backs off boost if die temperature reaches *80 °C* , hotspot delta exceeds *20 °C* , or *M3D IGZO LPDDR* hits *85 °C* .* Automatically throttles/backs off boost if die temperature reaches *80 °C*, hotspot delta exceeds *20 °C*, or *M3D IGZO LPDDR* hits *85 °C*.
-
+ - **Cache coherence via LCD:** Logic Core Die (LCD) coordinates cache coherence, state tracking, and invalidation across chiplets instead of relying on a monolithic shared buffer.
+- **Clustered cache for 3+ chiplets:** When scaling beyond 3 chiplets, the cache is partitioned into per-chiplet/domain clusters linked through the interposer fabric to preserve yield and bandwidth.
+- **Interconnect latency target:** Chiplet-to-chiplet transfers over the cache-connected interposer remain bounded around 15–30 ns under LCD-managed routing. 
 ![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)
 ![Version](https://img.shields.io/badge/Version-v2.8-blue.svg)
 
