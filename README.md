@@ -1,11 +1,12 @@
-## SCIT v2.8 — Brocken Curve, Optimizer & Tiled M3D 1T-SRAM
+## SCIT v2.9 — Brocken Curve, Optimizer, Tiled M3D 1T-SRAM & AI eXtreme Server
 
-- **Brocken Curve (Guardrail):** Defines the hard voltage/frequency envelope so *Brocken Boost* stays strictly within safe silicon limits during transient peaks.
-- **Brocken Boost:** Dynamic per-zone frequency and voltage scaling managed by the *LCD* (*64–128 LC*) via *PowerTSV*, pushing capable cores (such as a 6-core setup under a *360 mm* AIO) up to *5.7 GHz* when thermal and power headroom allow—bounded by *Brocken Curve*.
-- **Brocken Optimizer (Autonomous LCD Undervolting & Stability):** Continuously validates compute and memory stability (ECC/telemetry), applies per-zone undervolting to both chiplets and memory stacks, and balances workloads across silicon-lottery boundaries with automatic fallback to the last verified V/F curve.
-- **M3D IGZO LPDDR & Tiled M3D 1T-SRAM / eDRAM:** Monolithic 3D stacked *LPDDR* memory on low-leakage *IGZO* transistors paired with modular multi-stack **L4** clusters (*1T-SRAM / eDRAM*) linked via **Fan-Out RDL**, delivering high bus width, strong frequencies, low latency, higher yield, and lower heat across CPUs, GPUs, and hybrid designs.
-- **Frametime & 1% / 0.1% Lows:** Sustaining boost under liquid cooling and feeding cores with low-latency memory helps smooth out *1% low* and *0.1% low* frame dips in heavy scenes.
-- **Hard Safety Limits:** Automatically throttles/backs off boost if die temperature reaches *80 °C*, hotspot delta exceeds *20 °C*, or *M3D IGZO LPDDR* hits *85 °C*.
+- *Brocken Curve (Guardrail):* Defines the hard voltage/frequency envelope so *Brocken Boost* stays strictly within safe silicon limits during transient peaks.
+- *Brocken Boost:* Dynamic per-zone frequency and voltage scaling managed by the *LCD* ( *64–128 LC* ) via *PowerTSV* , pushing capable cores (such as a 6-core setup under a *360 mm* AIO) up to *5.7 GHz* when thermal and power headroom allow—bounded by *Brocken Curve* .
+- *Brocken Optimizer (Autonomous LCD Undervolting & Stability):* Continuously validates compute and memory stability (ECC/telemetry), applies per-zone undervolting to both chiplets and memory stacks, and balances workloads across silicon-lottery boundaries with automatic fallback to the last verified V/F curve.
+- *M3D IGZO LPDDR & Tiled M3D 1T-SRAM / eDRAM:* Monolithic 3D stacked *LPDDR* memory on low-leakage *IGZO* transistors paired with modular multi-stack *L4* clusters ( *1T-SRAM / eDRAM* ) linked via *Fan-Out RDL* , delivering high bus width, strong frequencies, low latency, higher yield, and lower heat across CPUs, GPUs, and hybrid designs.
+- *AI eXtreme Server (SCIT-C Reference):* Dual *R102* compute chiplets ( *800 mm²* and *202 SM* each = *404 SM* ) over *128 GB M3D 1T-SRAM L4* via *InFO-oS* , paired with *16× M3D LPDDR5X* stacks on the substrate ( *2 TB* , *16,384-bit* bus, *PAM3 + QDR* ).
+- *Frametime & 1% / 0.1% Lows:* Sustaining boost under liquid cooling and feeding cores with low-latency memory helps smooth out *1% low* and *0.1% low* frame dips in heavy scenes.
+- *Hard Safety Limits:* Automatically throttles/backs off boost if die temperature reaches *80 °C* , hotspot delta exceeds *20 °C* , or *M3D IGZO LPDDR* hits *85 °C* .* Automatically throttles/backs off boost if die temperature reaches *80 °C*, hotspot delta exceeds *20 °C*, or *M3D IGZO LPDDR* hits *85 °C*.
 
 ![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)
 ![Version](https://img.shields.io/badge/Version-v2.8-blue.svg)
@@ -111,7 +112,7 @@ Designed as modular *"Silicon LEGO"* for processors, discrete GPUs, consoles, an
 | `PUSH_BACKUP` | Background | Dynamic Free-Pool Replication: Mirrors critical compute state blocks into the free memory of the coolest, least-loaded neighbor(s) identified via `HEARTBEAT_FREE`. |
 | `DROP_BACKUP` | Normal | Zero-Overhead Garbage Collection: Issued immediately upon task commit (`COMMIT_ACK`), instructing backup nodes to invalidate mirrored state blocks and reclaim free pool capacity. |
 | `COMMIT_ACK` | High | Execution Verification Signal: Confirms successful completion and write-back of a distributed compute block across the coherent SCIT-Link mesh. |
-
+ 5.0  System ClassCompute & Top-Tier LayoutMCD & Optional Tiled L4 CacheMain Memory & Bus WidthPeak Bandwidth & Use CaseAI eXtreme Server (SCIT-C)2× R102 (800 mm², 202 SM each = 404 SM) + LCDDual MCD (50/50) + 128 GB M3D 1T-SRAM L4 (InFO-oS)16× M3D LPDDR5X stacks (16×8 GB = 2 TB, 16,384-bit)PAM3 + QDR (~52–58 TB/s peak); 100B LLM inference & KV-cache
 ## Repository Contents
 - `README.md` — Full SCIT Architecture Specification (v2.8).
 - `LICENSE` — Creative Commons Attribution 4.0 International (CC BY 4.0).
