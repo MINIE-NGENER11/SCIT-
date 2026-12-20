@@ -99,7 +99,7 @@ Designed as modular *"Silicon LEGO"* for processors, discrete GPUs, consoles, an
 | SCIT Flagship GPU (xx90 Class) | Multi-GCD / SM Chiplets + AI Frame-Gen + LCD + Dedicated IOD | Dual MCD (Left & Right) + Tiled 8-to-16 Layer 10nm L4 Cache | 2× M3D Stacks (16-Hi × 256-bit = 48–64 GB, 4096-bit bus) | 7.37 TB/s (Base) / 11.06 TB/s (Turbo) — 4×–6× faster than traditional 512-bit flagships |
 | SCIT Workstation | Compute + GCD/SM Chiplets + LCD + Dedicated CPU↔GPU IOD | Dual MCD (16 × 4096-bit) + Tiled 16-Layer 10nm 1T-SRAM / eDRAM | 1–2 TB VRAM (16 stacks × 16 layers × 4–8 GB LPDDR5T, 65,536-bit) | 117.96 TB/s (Base) / 176.95 TB/s (Turbo); Dual-SCIT bridge runs 1T+ models in native FP16 locally |
 | SCIT AI / Server | 9 Chiplets × 128 SM (1,152 SM) + LCD + IOD (xGMI / NVLink / UALink) | Dual MCD (16 × 4096-bit) + Tiled 16-Layer 10nm 1T-SRAM / eDRAM | 1–4 TB VRAM (16 stacks × 16 layers × 256-bit, 65,536-bit) | 117.96–176.95 TB/s per chip; 8×SCIT rack node reaches 943.7–1,415.6 TB/s (1.41 PB/s) |
- 5.0  System ClassCompute & Top-Tier LayoutMCD & Optional Tiled L4 CacheMain Memory & Bus WidthPeak Bandwidth & Use CaseAI eXtreme Server (SCIT-C)2× R102 (800 mm², 202 SM each = 404 SM) + LCDDual MCD (50/50) + 128 GB M3D 1T-SRAM L4 (InFO-oS)16× M3D LPDDR5X stacks (16×8 GB = 2 TB, 16,384-bit)PAM3 + QDR (~52–58 TB/s peak); 100B LLM inference & KV-cache 
+| AI eXtreme Server (SCIT-C) | 2× R102 (800 mm², 202 SM each = 404 SM) + LCD | Dual MCD (50/50) + 128 GB M3D 1T-SRAM L4 (InFO-oS) | 16× M3D LPDDR5X stacks (16×8 GB = 2 TB, 16,384-bit) | PAM3 + QDR (~52–58 TB/s peak); 100B LLM inference & KV-cache |
 ## 4.1. Hardware Command Set
 
 | Command / Packet | Priority | Trigger & Hardware Behavior |
