@@ -57,7 +57,7 @@ Designed as modular *"Silicon LEGO"* for processors, discrete GPUs, consoles, an
 - **Dedicated CPU-to-GPU Interconnect IOD:** Edge-mounted I/O Die providing direct high-bandwidth *xGMI, NVLink, or UALink* lanes between the CPU and discrete GPU (as well as multi-GPU bridges), eliminating PCIe bottlenecks and enabling low-latency coherent memory sharing over SCIT-Link.
 - **Standard Desktop/Console I/O:** Consumer packages swap in compact *PCIe 5.0/6.0* shoreline chiplets using the exact same base substrate topology.
 
-## 2. Detailed Package Topology & Floorplan (v2.8)
+## 2. Detailed Package Topology & Floorplan (v2.9)
 
 ### 2.1. Full SCIT Substrate Floorplan (75% Active Core / 25% Perimeter)
 +===================================================================================+
@@ -95,7 +95,7 @@ Designed as modular *"Silicon LEGO"* for processors, discrete GPUs, consoles, an
                         [Boundary Clock Gen]
                 (1.6 GHz Base / 2.4 GHz Turbo Lock)
 
-## 3. SCIT Suite Product Configurations (v2.8)
+## 3. SCIT Suite Product Configurations (v2.9)
 *Bandwidth calculations below reflect **6xDRPAM3** vertical signaling (9 bits/clock) at **1.6 GHz Base (14.4 Gbps/pin)** and **2.4 GHz Turbo (21.6 Gbps/pin)**.*
 
 | System Class | Compute & Top-Tier Layout | MCD & Optional Tiled L4 Cache | Main Memory & Bus Width | Peak Bandwidth (Base / Turbo) & Use Case |
@@ -121,7 +121,7 @@ Designed as modular *"Silicon LEGO"* for processors, discrete GPUs, consoles, an
 | `COMMIT_ACK` | High | Execution Verification Signal: Confirms successful completion and write-back of a distributed compute block across the coherent SCIT-Link mesh. |
 
 ## Repository Contents
-- `README.md` — Full SCIT Architecture Specification (v2.8).
+- `README.md` — Full SCIT Architecture Specification (v2.9).
 - `LICENSE` — Creative Commons Attribution 4.0 International (CC BY 4.0).
 - `Mems/` — Hardware & silicon memes (Ukrainian community edition).
 
