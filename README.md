@@ -6,16 +6,21 @@
 - *M3D IGZO LPDDR & Tiled M3D 1T-SRAM / eDRAM:* Monolithic 3D stacked *LPDDR* memory on low-leakage *IGZO* transistors paired with modular multi-stack *L4* clusters ( *1T-SRAM / eDRAM* ) linked via *Fan-Out RDL* , delivering high bus width, strong frequencies, low latency, higher yield, and lower heat across CPUs, GPUs, and hybrid designs.
 - *AI eXtreme Server (SCIT-C Reference):* Dual *R102* compute chiplets ( *800 mm²* and *202 SM* each = *404 SM* ) over *128 GB M3D 1T-SRAM L4* via *InFO-oS* , paired with *16× M3D LPDDR5X* stacks on the substrate ( *2 TB* , *16,384-bit* bus, *PAM3 + QDR* ).
 - *Frametime & 1% / 0.1% Lows:* Sustaining boost under liquid cooling and feeding cores with low-latency memory helps smooth out *1% low* and *0.1% low* frame dips in heavy scenes.
-- *Hard Safety Limits:* Automatically throttles/backs off boost if die temperature reaches *80 °C* , hotspot delta exceeds *20 °C* , or *M3D IGZO LPDDR* hits *85 °C* .* Automatically throttles/backs off boost if die temperature reaches *80 °C*, hotspot delta exceeds *20 °C*, or *M3D IGZO LPDDR* hits *85 °C*.
+- *Hard Safety Limits:* Automatically throttles/backs off boost if die temperature reaches *80 °C* , hotspot delta exceeds *20 °C* , or *M3D IGZO LPDDR* hits *85 °C* 
  - **Cache coherence via LCD:** Logic Core Die (LCD) coordinates cache coherence, state tracking, and invalidation across chiplets instead of relying on a monolithic shared buffer.
-- **Clustered cache for 3+ chiplets:** When scaling beyond 3 chiplets, the cache is partitioned into per-chiplet/domain clusters linked through the interposer fabric to preserve yield and bandwidth.
 - **Interconnect latency target:** Chiplet-to-chiplet transfers over the cache-connected interposer remain bounded around 15–30 ns under LCD-managed routing. 
 ![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)
-![Version](https://img.shields.io/badge/Version-v2.8-blue.svg)
+ ### SCIT-C (Universal Low-Cost Chiplet-Cache Variant)
 
+**SCIT-C** is a universal, cost-effective variant of the **SCIT** architecture where the substrate-level cache is split into small, standardized cache chiplets (tiles) instead of a large monolithic cache block.
+
+- **Universal Across All Tiers:** The same modular cache chiplets scale seamlessly across laptops, desktop CPUs, discrete GPUs, gaming consoles, and hyperscale servers simply by adjusting tile count.
+- **Significantly Lower Cost:** Small cache chiplets achieve much higher wafer yield and lower defect penalties than a single large monolithic cache die, making high-capacity L4/substrate cache affordable even for mainstream and budget hardware.
+- **Modular "Silicon LEGO" Scaling:** Eliminates custom mask redesigns for each product tier—manufacturers assemble the target cache capacity from standard, low-cost cache tiles linked via Fan-Out RDL / interposer.
+- **LCD-Coordinated Pooling:** Managed by the Logic Core Die (LCD) to unify all cache tiles into a coherent, low-latency pool with automatic fault isolation. 
 *SCIT* is an open-source, next-generation 3D packaging, memory hierarchy, and chiplet interconnect architecture suite (**EMIB + X3D + M3D + Fan-Out RDL + LPDDR/GDDR + IGZO**).
 Designed as modular *"Silicon LEGO"* for processors, discrete GPUs, consoles, and hyperscale server racks, SCIT delivers the *Monolithic Die Effect* inside a fully modular chiplet package. By utilizing only *75% of the substrate footprint* for core compute and memory stacks—leaving *25% of the perimeter* for structural stiffeners, decoupling capacitors, and modular shoreline I/O—SCIT shatters the *Memory Wall* and eliminates exorbitant HBM costs across every market tier.
-
+ 
 ## 1. Core Architectural Pillars
 
 ### 1.1. Coaxially Shielded TSV Islands & Backside Power Delivery
