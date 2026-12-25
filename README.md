@@ -15,9 +15,12 @@
 - **Wider Bus via MIV:** Re-evaluated interconnect density using **MIV (Monolithic Inter-tier Vias)** for shorter contact pitch, targeting **2048–3072-bit bus width per stack** (architectural target; subject to PHY area, power integrity, and IGZO signaling limits).
 - **Thermal TSVs & Dedicated Connection Zone:** Thermal TSVs placed near MIV regions help channel heat vertically toward the substrate/cooling solution, paired with a compact substrate connection zone / connector chiplets for clean attachment.
 - **Brocken Control Loop:** *Brocken Curve* (V/F guardrail), *Brocken Boost* (dynamic per-zone scaling via *LCD* and *PowerTSV*), and *Brocken Optimizer* (autonomous undervolting, silicon-lottery balancing, and stability fallback).
+  ## What's New in SCIT v3.1
 
----
-
+- **Hybrid Si-Base M3D LPDDR IGZO Stacks:** Uses a high-speed monocrystalline silicon **Base Die** at the bottom of the *M3D LPDDR IGZO* stack for multiplexing (MUX), timing/ECC, buffering, and high-frequency PHY signaling, overcoming IGZO mobility limits while upper IGZO tiers preserve ultra-low leakage and wide parallel throughput via *MIV*.
+- **Bottom-Side Thermal Coupling:** Anchors high-switching multiplexer and PHY logic directly above the substrate and *Thermal TSVs* to keep heat away from upper IGZO storage tiers.
+- **MCD / MIV Bus Re-Alignment:** Pairs *MIV* fan-out into the Si Base Die with *MCD* channel aggregation so internal IGZO tiers can run at comfortable clock rates without starving external bus bandwidth.
+--- 
 ## 1. Core Architectural Pillars
 
 ### 1.1. Coaxially Shielded TSV Islands & Backside Power Delivery
