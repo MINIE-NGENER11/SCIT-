@@ -40,7 +40,7 @@
 - **Direct Substrate Placement:** **M3D LPDDR IGZO** stacks sit directly on the substrate/interposer with a **2048–3072-bit per-stack** MIV-enabled bus concept.
 - **Compact Connection Zone / Chiplets:** Dedicated small area or connector/bridge chiplets handle attachment to the substrate while balancing routing density and hop overhead.
 - **Dual-Profile Signaling:** Supports eco/base and higher-throughput operating profiles within hard thermal limits (e.g., 80 °C logic / 85 °C memory reference guardrails).
-
+ - *Si CMOS Base Die (MUX Tier):* Bottom-layer silicon logic die bridging *2048–3072-bit* MIV-fed IGZO tiers to high-speed *MCD* / substrate links.
 ### 1.5. Modular Shoreline I/O & Interconnects
 - **75% Active / 25% Perimeter:** Keeps stiffeners, decoupling, and shoreline I/O (PCIe, xGMI / NVLink / UALink / SCIT-Link) organized around the edge.
    ## 2. Package Floorplan (v3.0 Concept)
